@@ -65,6 +65,7 @@ var crearFilaHistorial = function (partida) {
     fila.appendChild(crearCeldaHistorial(partida.gano ? 'Ganó' : 'Perdió', partida.gano ? 'resultado-gano' : 'resultado-perdio'));
     fila.appendChild(crearCeldaHistorial(String(partida.intentos)));
     fila.appendChild(crearCeldaHistorial(formatearTiempo(partida.duracion)));
+    fila.appendChild(crearCeldaHistorial(typeof partida.puntaje === 'number' ? String(partida.puntaje) : '-'));
     return fila;
 };
 var mostrarHistorial = function () {

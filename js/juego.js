@@ -109,10 +109,12 @@ var terminarPartida = function (gano) {
     var cantidad = intentos.length;
     var textoIntentos = cantidad === 1 ? ' intento' : ' intentos';
     var tiempo;
+    var puntaje;
     partidaTerminada = true;
     campoBusqueda.disabled = true;
     detenerTemporizador();
     tiempo = formatearTiempo(segundosTranscurridos);
+    puntaje = calcularPuntaje(gano, dificultadActual, cantidad, segundosTranscurridos);
     revelarFoto();
     guardarPartida({
         nombre: nombreJugador,
@@ -120,14 +122,15 @@ var terminarPartida = function (gano) {
         gano: gano,
         intentos: cantidad,
         fecha: Date.now(),
-        duracion: segundosTranscurridos
+        duracion: segundosTranscurridos,
+        puntaje: puntaje
     });
     if (gano) {
         sonarVictoria();
-        mostrarModal('¡Ganaste, ' + nombreJugador + '!', 'Adivinaste a ' + jugadorSecreto.name + ' en ' + cantidad + textoIntentos + ' y ' + tiempo + ' de juego.');
+        mostrarModal('¡Ganaste, ' + nombreJugador + '!', 'Adivinaste a ' + jugadorSecreto.name + ' en ' + cantidad + textoIntentos + ' y ' + tiempo + ' de juego. Puntaje: ' + puntaje + ' puntos.');
     } else {
         sonarDerrota();
-        mostrarModal('Perdiste', 'Se terminaron los ' + MAXIMO_INTENTOS + ' intentos en ' + tiempo + '. El jugador secreto era ' + jugadorSecreto.name + ' (' + jugadorSecreto.club + ', ' + jugadorSecreto.nationality + ').');
+        mostrarModal('Perdiste', 'Se terminaron los ' + MAXIMO_INTENTOS + ' intentos en ' + tiempo + '. El jugador secreto era ' + jugadorSecreto.name + ' (' + jugadorSecreto.club + ', ' + jugadorSecreto.nationality + '). Puntaje: 0 puntos.');
     }
 };
 var contarAciertos = function (comparacion) {
