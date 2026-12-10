@@ -60,6 +60,7 @@ var iniciarAplicacion = function () {
     inicializarTablero();
     inicializarTemporizador();
     inicializarSonido();
+    inicializarHistorial();
     inicializarJuego();
     formularioInicio.addEventListener('submit', manejarEnvioNombre);
     campoBusqueda.addEventListener('input', ocultarErrorBusqueda);

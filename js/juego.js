@@ -113,6 +113,13 @@ var terminarPartida = function (gano) {
     campoBusqueda.disabled = true;
     detenerTemporizador();
     tiempo = formatearTiempo(segundosTranscurridos);
+    guardarPartida({
+        nombre: nombreJugador,
+        gano: gano,
+        intentos: cantidad,
+        fecha: Date.now(),
+        duracion: segundosTranscurridos
+    });
     if (gano) {
         sonarVictoria();
         mostrarModal('¡Ganaste, ' + nombreJugador + '!', 'Adivinaste a ' + jugadorSecreto.name + ' en ' + cantidad + textoIntentos + ' y ' + tiempo + ' de juego.');

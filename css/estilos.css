@@ -329,6 +329,53 @@ body {
     gap: 0.75rem;
     width: 100%;
 }
+.ventana-historial {
+    max-width: 640px;
+}
+.controles-historial {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+.selector-orden {
+    width: auto;
+    padding: 0.5rem 0.75rem;
+}
+.contenedor-tabla {
+    width: 100%;
+    max-height: 50vh;
+    overflow: auto;
+}
+.tabla-historial {
+    width: 100%;
+    font-size: 0.875rem;
+    border-collapse: collapse;
+}
+.encabezado-tabla {
+    position: sticky;
+    top: 0;
+    padding: 0.5rem;
+    border-bottom: 2px solid var(--color-acento);
+    background-color: var(--color-superficie);
+    color: var(--color-acento);
+    font-weight: 700;
+}
+.celda-historial {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--color-sutil);
+    color: var(--color-texto);
+    white-space: nowrap;
+}
+.resultado-gano {
+    color: var(--color-acento);
+    font-weight: 700;
+}
+.resultado-perdio {
+    color: var(--color-error);
+    font-weight: 700;
+}
 .enlace-nav:hover {
     background-color: var(--color-primario-oscuro);
 }

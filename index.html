@@ -24,6 +24,7 @@
                 <p class="dato-estado">Tiempo: <span id="temporizador">00:00</span></p>
                 <div class="acciones-estado">
                     <button id="boton-sonido" class="boton boton-sonido" type="button" title="Silenciar sonidos" aria-label="Silenciar sonidos">🔊</button>
+                    <button id="boton-historial" class="boton" type="button">Historial</button>
                     <button id="boton-reiniciar" class="boton" type="button">Reiniciar</button>
                 </div>
             </section>
@@ -62,6 +63,34 @@
                 </form>
             </div>
         </div>
+        <div id="modal-historial" class="fondo-modal oculto">
+            <div class="ventana-modal ventana-historial" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-historial">
+                <h2 id="titulo-modal-historial" class="titulo-modal">Historial de partidas</h2>
+                <div class="controles-historial">
+                    <label class="etiqueta-campo" for="orden-historial">Ordenar por</label>
+                    <select id="orden-historial" class="campo selector-orden">
+                        <option value="fecha">Fecha (más recientes primero)</option>
+                        <option value="intentos">Intentos (menos intentos primero)</option>
+                    </select>
+                </div>
+                <p id="historial-vacio" class="texto-modal oculto">Todavía no hay partidas terminadas. ¡Jugá una!</p>
+                <div id="contenedor-tabla-historial" class="contenedor-tabla">
+                    <table class="tabla-historial">
+                        <thead>
+                            <tr>
+                                <th class="encabezado-tabla" scope="col">Fecha</th>
+                                <th class="encabezado-tabla" scope="col">Jugador</th>
+                                <th class="encabezado-tabla" scope="col">Resultado</th>
+                                <th class="encabezado-tabla" scope="col">Intentos</th>
+                                <th class="encabezado-tabla" scope="col">Duración</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpo-tabla-historial"></tbody>
+                    </table>
+                </div>
+                <button id="boton-cerrar-historial" class="boton" type="button">Cerrar</button>
+            </div>
+        </div>
         <div id="modal-mensaje" class="fondo-modal oculto">
             <div class="ventana-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-mensaje">
                 <h2 id="titulo-modal-mensaje" class="titulo-modal">Título</h2>
@@ -76,6 +105,7 @@
         <script src="js/tablero.js"></script>
         <script src="js/temporizador.js"></script>
         <script src="js/sonido.js"></script>
+        <script src="js/historial.js"></script>
         <script src="js/juego.js"></script>
         <script src="js/eventos.js"></script>
     </body>
