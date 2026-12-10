@@ -10,6 +10,7 @@ var manejarEnvioNombre = function (evento) {
     ocultarErrorNombre();
     guardarNombreJugador(nombre);
     ocultarModalInicio();
+    iniciarPartida();
 };
 var iniciarAplicacion = function () {
     inicializarModales();

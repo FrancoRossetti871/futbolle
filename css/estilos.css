@@ -90,6 +90,12 @@ body {
     background-color: #ffffff;
     color: #1b2a22;
 }
+.mensaje-carga {
+    color: #5b6b62;
+    text-align: center;
+    font-size: 0.875rem;
+    font-style: italic;
+}
 .lista-sugerencias {
     display: flex;
     flex-direction: column;
@@ -187,4 +193,8 @@ body {
 .campo:focus {
     border-color: #1e7a4c;
     outline: none;
+}
+.campo:disabled {
+    background-color: #eef1ee;
+    cursor: not-allowed;
 }

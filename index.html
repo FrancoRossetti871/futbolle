@@ -25,7 +25,8 @@
             </section>
             <section class="zona-busqueda">
                 <label class="etiqueta" for="campo-busqueda">Adiviná el jugador secreto</label>
-                <input id="campo-busqueda" class="campo" type="text" placeholder="Escribí el nombre de un jugador" autocomplete="off">
+                <input id="campo-busqueda" class="campo" type="text" placeholder="Escribí el nombre de un jugador" autocomplete="off" disabled>
+                <p id="mensaje-carga" class="mensaje-carga oculto">Cargando…</p>
                 <ul id="lista-sugerencias" class="lista-sugerencias"></ul>
             </section>
             <section class="zona-tablero">
@@ -64,6 +65,7 @@
             </div>
         </div>
         <script src="js/modales.js"></script>
+        <script src="js/api.js"></script>
         <script src="js/juego.js"></script>
         <script src="js/eventos.js"></script>
     </body>
