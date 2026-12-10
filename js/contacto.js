@@ -68,7 +68,7 @@ var manejarEnvioContacto = function (evento) {
     } else {
         window.location.href = armarEnlaceCorreo(nombre, email, mensaje);
         formularioContacto.reset();
-        mostrarModal('¡Gracias, ' + nombre + '!', 'Se abrió tu programa de correo con el mensaje listo. Solo falta que lo envíes.');
+        mostrarModal('¡Gracias, ' + nombre + '!', 'Tu programa de correo se va a abrir con el mensaje listo. Si el navegador te pide permiso, aceptalo y después enviá el correo.');
     }
 };
 var inicializarContacto = function () {
