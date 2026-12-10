@@ -1,4 +1,5 @@
 'use strict';
+// Reloj de la partida, desde el primer intento hasta el final.
 var elementoTemporizador;
 var intervaloTemporizador = null;
 var tiempoInicio = 0;
@@ -8,6 +9,7 @@ var formatearTiempo = function (segundos) {
     var resto = segundos % 60;
     return ('0' + minutos).slice(-2) + ':' + ('0' + resto).slice(-2);
 };
+// Se calcula con la hora de inicio para que el reloj no se atrase.
 var actualizarTemporizador = function () {
     segundosTranscurridos = Math.floor((Date.now() - tiempoInicio) / 1000);
     elementoTemporizador.textContent = formatearTiempo(segundosTranscurridos);

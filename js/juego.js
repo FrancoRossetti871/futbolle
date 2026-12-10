@@ -1,4 +1,5 @@
 'use strict';
+// Lógica principal: comparación de atributos, intentos, victoria y derrota.
 var MINIMO_LETRAS_NOMBRE = 3;
 var MAXIMO_INTENTOS = 8;
 var CLAVE_NOMBRE = 'futbolle-nombre';
@@ -12,6 +13,7 @@ var elementoIntentosRestantes;
 var campoBusqueda;
 var errorBusqueda;
 var mensajeCarga;
+// Se declara antes porque manejarErrorJugadorSecreto la usa para reintentar.
 var iniciarPartida;
 var validarNombreJugador = function (nombre) {
     var cantidadLetras;
@@ -191,6 +193,7 @@ var manejarErrorJugadorSecreto = function () {
     mensajeCarga.classList.add('oculto');
     mostrarModal('Error de conexión', 'No se pudo obtener el jugador secreto. Revisá tu conexión a internet y aceptá para intentar de nuevo.', iniciarPartida);
 };
+// Si se reinició mientras se esperaba la respuesta, se ignora la de la partida anterior.
 var crearManejadorJugadorSecreto = function (numero) {
     var manejarJugadorSecreto = function (jugador) {
         if (numero === numeroPartida) {

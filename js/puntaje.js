@@ -1,4 +1,5 @@
 'use strict';
+// Cálculo del puntaje de cada partida.
 var PUNTOS_BASE = {
     facil: 60,
     medio: 80,

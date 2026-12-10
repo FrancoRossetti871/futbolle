@@ -1,3 +1,4 @@
+/* Estilos generales y colores del modo claro */
 body {
     display: flex;
     flex-direction: column;
@@ -20,6 +21,7 @@ body {
     --color-sombra: #1b2a2233;
     --color-velo: #1b2a22b3;
 }
+/* Colores del modo oscuro */
 .modo-oscuro {
     --color-fondo: #121a16;
     --color-superficie: #1c2621;
@@ -35,6 +37,7 @@ body {
     --color-sombra: #00000066;
     --color-velo: #000000b3;
 }
+/* Encabezado y menú */
 .encabezado {
     display: flex;
     flex-wrap: wrap;
@@ -71,6 +74,7 @@ body {
     font-size: 1.1rem;
     transition: background-color 0.2s;
 }
+/* Contenido principal y panel de estado */
 .contenido {
     display: flex;
     flex-direction: column;
@@ -119,6 +123,7 @@ body {
 .boton-sonido {
     padding: 0.5rem 0.75rem;
 }
+/* Buscador y autocompletado */
 .zona-busqueda {
     display: flex;
     position: relative;
@@ -187,6 +192,7 @@ body {
     font-size: 0.875rem;
     font-style: italic;
 }
+/* Pistas según la dificultad */
 .zona-pista {
     display: flex;
     flex-direction: column;
@@ -243,6 +249,7 @@ body {
     font-size: 0.875rem;
     font-weight: 600;
 }
+/* Tablero de intentos */
 .zona-tablero {
     width: 100%;
     overflow-x: auto;
@@ -303,6 +310,7 @@ body {
     line-height: 1;
     font-size: 1.25rem;
 }
+/* Página de contacto */
 .zona-contacto {
     display: flex;
     flex-direction: column;
@@ -338,6 +346,7 @@ body {
     min-height: 8rem;
     resize: vertical;
 }
+/* Pie de página */
 .pie {
     display: flex;
     justify-content: center;
@@ -349,6 +358,7 @@ body {
     text-align: center;
     font-size: 0.875rem;
 }
+/* Modales */
 .fondo-modal {
     display: flex;
     position: fixed;
@@ -437,6 +447,7 @@ body {
     color: var(--color-error);
     font-weight: 700;
 }
+/* Estados: hover, focus y disabled */
 .enlace-nav:hover {
     background-color: var(--color-primario-oscuro);
 }
@@ -457,12 +468,14 @@ body {
 .item-sugerencia:hover {
     background-color: var(--color-sutil);
 }
+/* Selectores compuestos */
 .grupo-campo .texto-error {
     text-align: left;
 }
 .sin-club .columna-club {
     display: none;
 }
+/* Tablets */
 @media (max-width: 768px) {
     .encabezado {
         flex-direction: column;
@@ -491,6 +504,7 @@ body {
         padding: 1.5rem;
     }
 }
+/* Celulares */
 @media (max-width: 480px) {
     .logo {
         font-size: 1.5rem;

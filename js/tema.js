@@ -1,4 +1,5 @@
 'use strict';
+// Modo oscuro y claro, recordado en localStorage.
 var CLAVE_TEMA = 'futbolle-tema';
 var TEMA_OSCURO = 'oscuro';
 var TEMA_CLARO = 'claro';

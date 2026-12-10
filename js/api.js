@@ -1,4 +1,5 @@
 'use strict';
+// Comunicación con la API de jugadores de la cátedra.
 var URL_API = 'https://futbolle-daw-uai-2026.onrender.com/api/players';
 var MAXIMO_VARIANTES_TILDE = 8;
 var LETRAS_CON_TILDE = {
@@ -9,6 +10,7 @@ var LETRAS_CON_TILDE = {
     u: ['ú', 'ü'],
     n: ['ñ']
 };
+// Pasa a minúsculas, quita tildes y cambia el espacio especial (\u00a0) por uno común.
 var normalizarTexto = function (texto) {
     return texto.toLowerCase()
         .replace(/\u00a0/g, ' ')
@@ -93,6 +95,7 @@ var crearCompletadorConTildes = function (texto, limite) {
     };
     return completarConTildes;
 };
+// El servidor distingue tildes: si hay pocos resultados, se prueban variantes con tilde.
 var buscarJugadores = function (texto, limite) {
     var textoConsulta = texto.replace(/^\d+\s+/, '');
     return consultarBusqueda(textoConsulta, limite).then(crearCompletadorConTildes(textoConsulta, limite));

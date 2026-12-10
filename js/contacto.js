@@ -1,4 +1,5 @@
 'use strict';
+// Validación y envío del formulario de contacto.
 var EMAIL_DESTINO = 'franco.rossetti@alumnos.uai.edu.ar';
 var MINIMO_CARACTERES_MENSAJE = 5;
 var formularioContacto;

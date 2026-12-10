@@ -1,4 +1,5 @@
 'use strict';
+// Sonidos del juego generados con la Web Audio API.
 var CLAVE_SONIDO = 'futbolle-sonido';
 var VOLUMEN_MAXIMO = 0.15;
 var NOTAS_VICTORIA = [523.25, 659.25, 783.99, 1046.5];
@@ -89,6 +90,7 @@ var manejarClickSonido = function () {
     actualizarBotonSonido();
     tocarNota(880, 0, 0.1, 'sine');
 };
+// Los navegadores solo habilitan el audio durante una acción del usuario.
 var desbloquearAudio = function () {
     if (sonidoActivado) {
         obtenerContextoAudio();

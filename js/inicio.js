@@ -1,4 +1,5 @@
 'use strict';
+// Modal de inicio que pide el nombre del jugador.
 var modalInicio;
 var formularioInicio;
 var campoNombre;

@@ -1,4 +1,5 @@
 'use strict';
+// Modal de mensajes reutilizable, usado en lugar de alert.
 var modalMensaje;
 var tituloModalMensaje;
 var textoModalMensaje;

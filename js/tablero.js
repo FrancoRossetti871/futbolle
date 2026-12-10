@@ -1,4 +1,5 @@
 'use strict';
+// Filas y celdas del tablero de intentos.
 var tableroIntentos;
 var TEXTOS_FLECHA = {
     mayor: 'El jugador secreto tiene un valor mayor',

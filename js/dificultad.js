@@ -1,4 +1,5 @@
 'use strict';
+// Selector de dificultad y pistas extra de cada nivel.
 var CLAVE_DIFICULTAD = 'futbolle-dificultad';
 var DIFICULTAD_FACIL = 'facil';
 var DIFICULTAD_MEDIO = 'medio';

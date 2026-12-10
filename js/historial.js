@@ -1,4 +1,5 @@
 'use strict';
+// Historial de partidas guardado en localStorage.
 var CLAVE_HISTORIAL = 'futbolle-historial';
 var MAXIMO_PARTIDAS_GUARDADAS = 100;
 var modalHistorial;

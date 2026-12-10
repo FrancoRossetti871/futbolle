@@ -1,4 +1,5 @@
 'use strict';
+// Lista de sugerencias del buscador de jugadores.
 var ESPERA_BUSQUEDA = 300;
 var MINIMO_CARACTERES_BUSQUEDA = 2;
 var LIMITE_SUGERENCIAS = 8;
@@ -46,6 +47,7 @@ var mostrarSugerencias = function (jugadores) {
     sugerenciasActuales = jugadores;
     listaSugerencias.classList.remove('oculto');
 };
+// Solo se muestra la respuesta de la búsqueda más reciente; las que llegan tarde se descartan.
 var crearManejadorResultados = function (numero) {
     var manejarResultados = function (jugadores) {
         if (numero === numeroBusqueda) {
@@ -68,6 +70,7 @@ var cancelarBusqueda = function () {
     numeroBusqueda = numeroBusqueda + 1;
     vaciarSugerencias();
 };
+// Espera ESPERA_BUSQUEDA ms sin escribir antes de consultar la API (debounce).
 var manejarEscrituraBusqueda = function () {
     var texto = campoAutocompletado.value.trim();
     clearTimeout(temporizadorBusqueda);

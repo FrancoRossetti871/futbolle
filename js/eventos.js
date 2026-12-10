@@ -1,4 +1,5 @@
 'use strict';
+// Manejadores de eventos e inicio de la aplicación.
 var LIMITE_BUSQUEDA_EXACTA = 25;
 var manejarEnvioNombre = function (evento) {
     var nombre = campoNombre.value.trim();
