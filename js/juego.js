@@ -82,13 +82,16 @@ var actualizarIntentosRestantes = function () {
 };
 var terminarPartida = function (gano) {
     var cantidad = intentos.length;
-    var textoIntentos = cantidad === 1 ? ' intento.' : ' intentos.';
+    var textoIntentos = cantidad === 1 ? ' intento' : ' intentos';
+    var tiempo;
     partidaTerminada = true;
     campoBusqueda.disabled = true;
+    detenerTemporizador();
+    tiempo = formatearTiempo(segundosTranscurridos);
     if (gano) {
-        mostrarModal('¡Ganaste, ' + nombreJugador + '!', 'Adivinaste a ' + jugadorSecreto.name + ' en ' + cantidad + textoIntentos);
+        mostrarModal('¡Ganaste, ' + nombreJugador + '!', 'Adivinaste a ' + jugadorSecreto.name + ' en ' + cantidad + textoIntentos + ' y ' + tiempo + ' de juego.');
     } else {
-        mostrarModal('Perdiste', 'Se terminaron los ' + MAXIMO_INTENTOS + ' intentos. El jugador secreto era ' + jugadorSecreto.name + ' (' + jugadorSecreto.club + ', ' + jugadorSecreto.nationality + ').');
+        mostrarModal('Perdiste', 'Se terminaron los ' + MAXIMO_INTENTOS + ' intentos en ' + tiempo + '. El jugador secreto era ' + jugadorSecreto.name + ' (' + jugadorSecreto.club + ', ' + jugadorSecreto.nationality + ').');
     }
 };
 var registrarIntento = function (jugador) {
@@ -97,6 +100,9 @@ var registrarIntento = function (jugador) {
         return error;
     }
     intentos.push(jugador);
+    if (intentos.length === 1) {
+        iniciarTemporizador();
+    }
     agregarFilaIntento(jugador, compararJugadores(jugador, jugadorSecreto));
     actualizarIntentosRestantes();
     if (jugador.id === jugadorSecreto.id) {
@@ -136,6 +142,7 @@ iniciarPartida = function () {
     jugadorSecreto = null;
     intentos = [];
     partidaTerminada = false;
+    reiniciarTemporizador();
     limpiarTablero();
     actualizarIntentosRestantes();
     ocultarErrorBusqueda();
