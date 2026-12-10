@@ -63,11 +63,12 @@ body {
 }
 .boton-tema {
     padding: 0.5rem 0.75rem;
-    border: 1px solid #ffffff80;
+    border: none;
     border-radius: 0.5rem;
     background-color: var(--color-primario);
     color: #ffffff;
-    font-size: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.5;
     transition: background-color 0.2s;
 }
 .contenido {
