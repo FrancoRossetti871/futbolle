@@ -60,6 +60,7 @@ var iniciarAplicacion = function () {
     var nombreGuardado;
     inicializarTema();
     inicializarModales();
+    inicializarInicio();
     inicializarAutocompletado(manejarSeleccionJugador, manejarEnvioBusqueda);
     inicializarTablero();
     inicializarTemporizador();
