@@ -5,6 +5,7 @@ var nombreJugador = '';
 var jugadorSecreto = null;
 var intentos = [];
 var partidaTerminada = false;
+var numeroPartida = 0;
 var elementoNombreJugador;
 var elementoIntentosRestantes;
 var campoBusqueda;
@@ -138,7 +139,24 @@ var manejarErrorJugadorSecreto = function () {
     mensajeCarga.classList.add('oculto');
     mostrarModal('Error de conexión', 'No se pudo obtener el jugador secreto. Revisá tu conexión a internet y aceptá para intentar de nuevo.', iniciarPartida);
 };
+var crearManejadorJugadorSecreto = function (numero) {
+    var manejarJugadorSecreto = function (jugador) {
+        if (numero === numeroPartida) {
+            guardarJugadorSecreto(jugador);
+        }
+    };
+    return manejarJugadorSecreto;
+};
+var crearManejadorErrorPartida = function (numero) {
+    var manejarErrorPartida = function () {
+        if (numero === numeroPartida) {
+            manejarErrorJugadorSecreto();
+        }
+    };
+    return manejarErrorPartida;
+};
 iniciarPartida = function () {
+    numeroPartida = numeroPartida + 1;
     jugadorSecreto = null;
     intentos = [];
     partidaTerminada = false;
@@ -148,7 +166,7 @@ iniciarPartida = function () {
     ocultarErrorBusqueda();
     campoBusqueda.value = '';
     mostrarCarga('Buscando el jugador secreto… El servidor puede tardar hasta un minuto en responder.');
-    pedirJugadorAleatorio().then(guardarJugadorSecreto).catch(manejarErrorJugadorSecreto);
+    pedirJugadorAleatorio().then(crearManejadorJugadorSecreto(numeroPartida)).catch(crearManejadorErrorPartida(numeroPartida));
 };
 var inicializarJuego = function () {
     elementoNombreJugador = document.getElementById('nombre-jugador');

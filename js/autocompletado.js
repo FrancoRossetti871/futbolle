@@ -63,12 +63,16 @@ var ejecutarBusqueda = function () {
     numeroBusqueda = numeroBusqueda + 1;
     buscarJugadores(texto, LIMITE_SUGERENCIAS).then(crearManejadorResultados(numeroBusqueda)).catch(manejarErrorBusqueda);
 };
+var cancelarBusqueda = function () {
+    clearTimeout(temporizadorBusqueda);
+    numeroBusqueda = numeroBusqueda + 1;
+    vaciarSugerencias();
+};
 var manejarEscrituraBusqueda = function () {
     var texto = campoAutocompletado.value.trim();
     clearTimeout(temporizadorBusqueda);
     if (texto.length < MINIMO_CARACTERES_BUSQUEDA) {
-        numeroBusqueda = numeroBusqueda + 1;
-        vaciarSugerencias();
+        cancelarBusqueda();
         return;
     }
     temporizadorBusqueda = setTimeout(ejecutarBusqueda, ESPERA_BUSQUEDA);
@@ -90,9 +94,7 @@ var manejarTeclaBusqueda = function (evento) {
         vaciarSugerencias();
     } else if (evento.key === 'Enter') {
         evento.preventDefault();
-        clearTimeout(temporizadorBusqueda);
-        numeroBusqueda = numeroBusqueda + 1;
-        vaciarSugerencias();
+        cancelarBusqueda();
         if (alEnviarTexto !== null) {
             alEnviarTexto(campoAutocompletado.value.trim());
         }

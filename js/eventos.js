@@ -23,9 +23,12 @@ var manejarSeleccionJugador = function (jugador) {
     }
     campoBusqueda.focus();
 };
-var crearManejadorBusquedaExacta = function (texto) {
+var crearManejadorBusquedaExacta = function (texto, numero) {
     var manejarBusquedaExacta = function (jugadores) {
         var jugador = buscarJugadorExacto(jugadores, texto);
+        if (numero !== numeroPartida) {
+            return;
+        }
         if (jugador === null) {
             mostrarErrorBusqueda('No existe ningún jugador llamado ' + texto + '. Elegí uno de la lista de sugerencias.');
             return;
@@ -42,9 +45,14 @@ var manejarEnvioBusqueda = function (texto) {
         mostrarErrorBusqueda('Escribí el nombre de un jugador antes de apretar Enter.');
         return;
     }
-    buscarJugadores(texto, LIMITE_BUSQUEDA_EXACTA).then(crearManejadorBusquedaExacta(texto)).catch(manejarErrorBusquedaExacta);
+    buscarJugadores(texto, LIMITE_BUSQUEDA_EXACTA).then(crearManejadorBusquedaExacta(texto, numeroPartida)).catch(manejarErrorBusquedaExacta);
+};
+var manejarClickReiniciar = function () {
+    cancelarBusqueda();
+    iniciarPartida();
 };
 var iniciarAplicacion = function () {
+    var botonReiniciar = document.getElementById('boton-reiniciar');
     inicializarModales();
     inicializarAutocompletado(manejarSeleccionJugador, manejarEnvioBusqueda);
     inicializarTablero();
@@ -52,6 +60,7 @@ var iniciarAplicacion = function () {
     inicializarJuego();
     formularioInicio.addEventListener('submit', manejarEnvioNombre);
     campoBusqueda.addEventListener('input', ocultarErrorBusqueda);
+    botonReiniciar.addEventListener('click', manejarClickReiniciar);
     mostrarModalInicio();
 };
 document.addEventListener('DOMContentLoaded', iniciarAplicacion);
