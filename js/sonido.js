@@ -89,9 +89,16 @@ var manejarClickSonido = function () {
     actualizarBotonSonido();
     tocarNota(880, 0, 0.1, 'sine');
 };
+var desbloquearAudio = function () {
+    if (sonidoActivado) {
+        obtenerContextoAudio();
+    }
+};
 var inicializarSonido = function () {
     botonSonido = document.getElementById('boton-sonido');
     sonidoActivado = leerPreferenciaSonido();
     actualizarBotonSonido();
     botonSonido.addEventListener('click', manejarClickSonido);
+    document.addEventListener('pointerdown', desbloquearAudio);
+    document.addEventListener('keydown', desbloquearAudio);
 };
