@@ -2,6 +2,7 @@
 var MINIMO_LETRAS_NOMBRE = 3;
 var nombreJugador = '';
 var jugadorSecreto = null;
+var intentos = [];
 var elementoNombreJugador;
 var campoBusqueda;
 var mensajeCarga;
@@ -24,6 +25,32 @@ var guardarNombreJugador = function (nombre) {
     nombreJugador = nombre;
     elementoNombreJugador.textContent = nombre;
 };
+var compararTexto = function (valorIntento, valorSecreto) {
+    return valorIntento === valorSecreto ? 'acierto' : 'fallo';
+};
+var compararNumero = function (valorIntento, valorSecreto) {
+    if (valorIntento === valorSecreto) {
+        return 'acierto';
+    }
+    return valorSecreto > valorIntento ? 'mayor' : 'menor';
+};
+var compararJugadores = function (intento, secreto) {
+    return {
+        nacionalidad: compararTexto(intento.nationality, secreto.nationality),
+        club: compararTexto(intento.club, secreto.club),
+        posicion: compararTexto(intento.position, secreto.position),
+        edad: compararNumero(intento.age, secreto.age),
+        overall: compararNumero(intento.overall, secreto.overall),
+        altura: compararNumero(intento.heightCm, secreto.heightCm)
+    };
+};
+var registrarIntento = function (jugador) {
+    if (jugadorSecreto === null) {
+        return;
+    }
+    intentos.push(jugador);
+    agregarFilaIntento(jugador, compararJugadores(jugador, jugadorSecreto));
+};
 var mostrarCarga = function (mensaje) {
     mensajeCarga.textContent = mensaje;
     mensajeCarga.classList.remove('oculto');
@@ -44,6 +71,8 @@ var manejarErrorJugadorSecreto = function () {
 };
 iniciarPartida = function () {
     jugadorSecreto = null;
+    intentos = [];
+    limpiarTablero();
     mostrarCarga('Buscando el jugador secreto… El servidor puede tardar hasta un minuto en responder.');
     pedirJugadorAleatorio().then(guardarJugadorSecreto).catch(manejarErrorJugadorSecreto);
 };

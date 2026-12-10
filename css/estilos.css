@@ -156,6 +156,40 @@ body {
     min-width: 700px;
     padding-top: 0.5rem;
 }
+.fila-intento {
+    display: flex;
+    gap: 0.5rem;
+}
+.celda {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 3.5rem;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    color: #ffffff;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    word-break: break-word;
+}
+.celda-jugador {
+    border: 2px solid #d5ddd7;
+    background-color: #ffffff;
+    color: #1b2a22;
+}
+.celda-acierto {
+    background-color: #2e9d5b;
+}
+.celda-fallo {
+    background-color: #c0392b;
+}
+.flecha {
+    font-size: 1.25rem;
+    line-height: 1;
+}
 .pie {
     display: flex;
     justify-content: center;
