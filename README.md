@@ -33,6 +33,7 @@ Ganás si adivinás el jugador dentro de los 8 intentos. Si se terminan los inte
 - Manejo de errores de red con modales, sin romper el juego.
 - Página de contacto con validación en JavaScript que abre el programa de correo del sistema (`mailto:`).
 - Diseño responsive con Flexbox.
+- Modo oscuro y claro: se recuerda la elección entre visitas y, la primera vez, se usa la preferencia del sistema.
 
 ## Tecnologías
 
@@ -52,6 +53,7 @@ futbolle/
 │   └── estilos.css       Estilos del sitio
 └── js/
     ├── modales.js        Modales reutilizables (mensajes y nombre inicial)
+    ├── tema.js           Modo oscuro y claro
     ├── api.js            Comunicación con la API
     ├── autocompletado.js Lista de sugerencias del buscador
     ├── tablero.js        Filas y celdas del tablero de intentos

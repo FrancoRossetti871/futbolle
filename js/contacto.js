@@ -82,6 +82,7 @@ var inicializarContacto = function () {
     formularioContacto.addEventListener('submit', manejarEnvioContacto);
 };
 var iniciarPaginaContacto = function () {
+    inicializarTema();
     inicializarModales();
     inicializarContacto();
 };

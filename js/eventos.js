@@ -53,6 +53,7 @@ var manejarClickReiniciar = function () {
 };
 var iniciarAplicacion = function () {
     var botonReiniciar = document.getElementById('boton-reiniciar');
+    inicializarTema();
     inicializarModales();
     inicializarAutocompletado(manejarSeleccionJugador, manejarEnvioBusqueda);
     inicializarTablero();
