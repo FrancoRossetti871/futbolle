@@ -46,9 +46,9 @@ body {
     color: #ffffff;
 }
 .logo {
+    letter-spacing: 0.05rem;
     font-size: 1.75rem;
     font-weight: 700;
-    letter-spacing: 0.05rem;
 }
 .navegacion {
     display: flex;
@@ -67,8 +67,8 @@ body {
     border-radius: 0.5rem;
     background-color: var(--color-primario);
     color: #ffffff;
-    font-size: 1.1rem;
     line-height: 1.5;
+    font-size: 1.1rem;
     transition: background-color 0.2s;
 }
 .contenido {
@@ -257,9 +257,9 @@ body {
 .titulo-columna {
     flex: 1;
     text-align: center;
+    text-transform: uppercase;
     font-size: 0.875rem;
     font-weight: 700;
-    text-transform: uppercase;
 }
 .tablero-intentos {
     display: flex;
@@ -283,10 +283,10 @@ body {
     border-radius: 0.5rem;
     color: #ffffff;
     text-align: center;
-    font-size: 0.875rem;
-    font-weight: 600;
     overflow-wrap: break-word;
     hyphens: auto;
+    font-size: 0.875rem;
+    font-weight: 600;
 }
 .celda-jugador {
     border: 2px solid var(--color-borde);
@@ -300,8 +300,8 @@ body {
     background-color: #c0392b;
 }
 .flecha {
-    font-size: 1.25rem;
     line-height: 1;
+    font-size: 1.25rem;
 }
 .zona-contacto {
     display: flex;
