@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Futbolle</title>
+        <link rel="stylesheet" href="css/reset.css">
+    </head>
+    <body>
+        <header class="encabezado">
+            <h1 class="logo">Futbolle</h1>
+            <nav class="navegacion">
+                <a class="enlace-nav" href="index.html">Juego</a>
+                <a class="enlace-nav" href="contacto.html">Contacto</a>
+                <a class="enlace-nav" href="https://github.com/FrancoRossetti871/futbolle" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </nav>
+        </header>
+        <main class="contenido">
+            <section class="panel-estado">
+                <p class="dato-estado">Jugador: <span id="nombre-jugador">-</span></p>
+                <p class="dato-estado">Intentos restantes: <span id="intentos-restantes">8</span></p>
+                <p class="dato-estado">Tiempo: <span id="temporizador">00:00</span></p>
+                <button id="boton-reiniciar" class="boton" type="button">Reiniciar</button>
+            </section>
+            <section class="zona-busqueda">
+                <label class="etiqueta" for="campo-busqueda">Adiviná el jugador secreto</label>
+                <input id="campo-busqueda" class="campo" type="text" placeholder="Escribí el nombre de un jugador" autocomplete="off">
+                <ul id="lista-sugerencias" class="lista-sugerencias"></ul>
+            </section>
+            <section class="zona-tablero">
+                <div class="fila-titulos">
+                    <p class="titulo-columna">Jugador</p>
+                    <p class="titulo-columna">Nacionalidad</p>
+                    <p class="titulo-columna">Club</p>
+                    <p class="titulo-columna">Posición</p>
+                    <p class="titulo-columna">Edad</p>
+                    <p class="titulo-columna">Overall</p>
+                    <p class="titulo-columna">Altura</p>
+                </div>
+                <div id="tablero-intentos" class="tablero-intentos"></div>
+            </section>
+        </main>
+        <footer class="pie">
+            <p class="texto-pie">Futbolle - Proyecto Final de Desarrollo y Arquitecturas Web 2026</p>
+        </footer>
+    </body>
+</html>
