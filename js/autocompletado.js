@@ -9,6 +9,7 @@ var temporizadorBusqueda = null;
 var numeroBusqueda = 0;
 var sugerenciasActuales = [];
 var alSeleccionarSugerencia = null;
+var alEnviarTexto = null;
 var vaciarSugerencias = function () {
     listaSugerencias.textContent = '';
     listaSugerencias.classList.add('oculto');
@@ -87,6 +88,14 @@ var manejarClickSugerencia = function (evento) {
 var manejarTeclaBusqueda = function (evento) {
     if (evento.key === 'Escape') {
         vaciarSugerencias();
+    } else if (evento.key === 'Enter') {
+        evento.preventDefault();
+        clearTimeout(temporizadorBusqueda);
+        numeroBusqueda = numeroBusqueda + 1;
+        vaciarSugerencias();
+        if (alEnviarTexto !== null) {
+            alEnviarTexto(campoAutocompletado.value.trim());
+        }
     }
 };
 var cerrarSugerenciasAlClickFuera = function (evento) {
@@ -94,11 +103,12 @@ var cerrarSugerenciasAlClickFuera = function (evento) {
         vaciarSugerencias();
     }
 };
-var inicializarAutocompletado = function (alSeleccionar) {
+var inicializarAutocompletado = function (alSeleccionar, alEnviar) {
     zonaBusqueda = document.getElementById('zona-busqueda');
     campoAutocompletado = document.getElementById('campo-busqueda');
     listaSugerencias = document.getElementById('lista-sugerencias');
     alSeleccionarSugerencia = alSeleccionar;
+    alEnviarTexto = alEnviar;
     campoAutocompletado.addEventListener('input', manejarEscrituraBusqueda);
     campoAutocompletado.addEventListener('keydown', manejarTeclaBusqueda);
     listaSugerencias.addEventListener('click', manejarClickSugerencia);

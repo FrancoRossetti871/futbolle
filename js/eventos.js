@@ -1,4 +1,5 @@
 'use strict';
+var LIMITE_BUSQUEDA_EXACTA = 25;
 var manejarEnvioNombre = function (evento) {
     var nombre = campoNombre.value.trim();
     var error = validarNombreJugador(nombre);
@@ -13,16 +14,43 @@ var manejarEnvioNombre = function (evento) {
     iniciarPartida();
 };
 var manejarSeleccionJugador = function (jugador) {
+    var error = registrarIntento(jugador);
     campoBusqueda.value = '';
-    registrarIntento(jugador);
+    if (error !== '') {
+        mostrarErrorBusqueda(error);
+    } else {
+        ocultarErrorBusqueda();
+    }
     campoBusqueda.focus();
+};
+var crearManejadorBusquedaExacta = function (texto) {
+    var manejarBusquedaExacta = function (jugadores) {
+        var jugador = buscarJugadorExacto(jugadores, texto);
+        if (jugador === null) {
+            mostrarErrorBusqueda('No existe ningún jugador llamado ' + texto + '. Elegí uno de la lista de sugerencias.');
+            return;
+        }
+        manejarSeleccionJugador(jugador);
+    };
+    return manejarBusquedaExacta;
+};
+var manejarErrorBusquedaExacta = function () {
+    mostrarModal('Error de conexión', 'No se pudo verificar el jugador. Revisá tu conexión a internet e intentá de nuevo.');
+};
+var manejarEnvioBusqueda = function (texto) {
+    if (texto === '') {
+        mostrarErrorBusqueda('Escribí el nombre de un jugador antes de apretar Enter.');
+        return;
+    }
+    buscarJugadores(texto, LIMITE_BUSQUEDA_EXACTA).then(crearManejadorBusquedaExacta(texto)).catch(manejarErrorBusquedaExacta);
 };
 var iniciarAplicacion = function () {
     inicializarModales();
-    inicializarAutocompletado(manejarSeleccionJugador);
+    inicializarAutocompletado(manejarSeleccionJugador, manejarEnvioBusqueda);
     inicializarTablero();
     inicializarJuego();
     formularioInicio.addEventListener('submit', manejarEnvioNombre);
+    campoBusqueda.addEventListener('input', ocultarErrorBusqueda);
     mostrarModalInicio();
 };
 document.addEventListener('DOMContentLoaded', iniciarAplicacion);
