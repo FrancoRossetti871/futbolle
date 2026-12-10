@@ -179,7 +179,8 @@ body {
     text-align: center;
     font-size: 0.875rem;
     font-weight: 600;
-    word-break: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
 }
 .celda-jugador {
     border: 2px solid #d5ddd7;
@@ -302,4 +303,63 @@ body {
 }
 .grupo-campo .texto-error {
     text-align: left;
+}
+@media (max-width: 768px) {
+    .encabezado {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+    .contenido {
+        padding: 1.5rem 0.75rem;
+    }
+    .fila-titulos {
+        min-width: 600px;
+    }
+    .titulo-columna {
+        font-size: 0.75rem;
+    }
+    .tablero-intentos {
+        min-width: 600px;
+    }
+    .celda {
+        min-height: 3rem;
+        padding: 0.25rem;
+        font-size: 0.75rem;
+    }
+    .zona-contacto {
+        padding: 1.5rem;
+    }
+}
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.5rem;
+    }
+    .enlace-nav {
+        padding: 0.5rem 0.75rem;
+    }
+    .panel-estado {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+    .etiqueta {
+        font-size: 1.1rem;
+    }
+    .zona-contacto {
+        padding: 1.25rem;
+    }
+    .titulo-seccion {
+        font-size: 1.5rem;
+    }
+    .ventana-modal {
+        padding: 1.5rem 1rem;
+    }
+    .titulo-modal {
+        font-size: 1.25rem;
+    }
+    .panel-estado .boton {
+        width: 100%;
+    }
 }
