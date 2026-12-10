@@ -94,9 +94,6 @@ var validarIntento = function (jugador) {
     if (partidaTerminada) {
         return 'La partida terminó. Apretá Reiniciar para jugar otra vez.';
     }
-    if (intentos.length >= MAXIMO_INTENTOS) {
-        return 'Ya usaste los ' + MAXIMO_INTENTOS + ' intentos.';
-    }
     if (estaRepetido(jugador)) {
         return 'Ya probaste con ' + jugador.name + '. Elegí otro jugador.';
     }
