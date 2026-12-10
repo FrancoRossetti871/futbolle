@@ -53,6 +53,7 @@ var manejarClickReiniciar = function () {
 };
 var iniciarAplicacion = function () {
     var botonReiniciar = document.getElementById('boton-reiniciar');
+    var nombreGuardado;
     inicializarTema();
     inicializarModales();
     inicializarAutocompletado(manejarSeleccionJugador, manejarEnvioBusqueda);
@@ -62,6 +63,12 @@ var iniciarAplicacion = function () {
     formularioInicio.addEventListener('submit', manejarEnvioNombre);
     campoBusqueda.addEventListener('input', ocultarErrorBusqueda);
     botonReiniciar.addEventListener('click', manejarClickReiniciar);
-    mostrarModalInicio();
+    nombreGuardado = leerNombreGuardado();
+    if (nombreGuardado !== '') {
+        guardarNombreJugador(nombreGuardado);
+        iniciarPartida();
+    } else {
+        mostrarModalInicio();
+    }
 };
 document.addEventListener('DOMContentLoaded', iniciarAplicacion);

@@ -1,6 +1,7 @@
 'use strict';
 var MINIMO_LETRAS_NOMBRE = 3;
 var MAXIMO_INTENTOS = 8;
+var CLAVE_NOMBRE = 'futbolle-nombre';
 var nombreJugador = '';
 var jugadorSecreto = null;
 var intentos = [];
@@ -29,6 +30,23 @@ var validarNombreJugador = function (nombre) {
 var guardarNombreJugador = function (nombre) {
     nombreJugador = nombre;
     elementoNombreJugador.textContent = nombre;
+    try {
+        sessionStorage.setItem(CLAVE_NOMBRE, nombre);
+    } catch (error) {
+        return;
+    }
+};
+var leerNombreGuardado = function () {
+    var nombre = null;
+    try {
+        nombre = sessionStorage.getItem(CLAVE_NOMBRE);
+    } catch (error) {
+        nombre = null;
+    }
+    if (nombre === null || validarNombreJugador(nombre) !== '') {
+        return '';
+    }
+    return nombre;
 };
 var compararTexto = function (valorIntento, valorSecreto) {
     return valorIntento === valorSecreto ? 'acierto' : 'fallo';
