@@ -31,7 +31,7 @@ var crearCelda = function (texto, resultado) {
 var agregarFilaIntento = function (jugador, comparacion) {
     var fila = document.createElement('div');
     fila.className = 'fila-intento';
-    fila.appendChild(crearCelda(jugador.name, null));
+    fila.appendChild(crearCelda(jugador.name, comparacion.jugador));
     fila.appendChild(crearCelda(jugador.nationality, comparacion.nacionalidad));
     fila.appendChild(crearCelda(jugador.club, comparacion.club));
     fila.appendChild(crearCelda(jugador.position, comparacion.posicion));

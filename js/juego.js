@@ -4,6 +4,7 @@ var MAXIMO_INTENTOS = 8;
 var nombreJugador = '';
 var jugadorSecreto = null;
 var intentos = [];
+var partidaTerminada = false;
 var elementoNombreJugador;
 var elementoIntentosRestantes;
 var campoBusqueda;
@@ -39,6 +40,7 @@ var compararNumero = function (valorIntento, valorSecreto) {
 };
 var compararJugadores = function (intento, secreto) {
     return {
+        jugador: intento.id === secreto.id ? 'acierto' : null,
         nacionalidad: compararTexto(intento.nationality, secreto.nationality),
         club: compararTexto(intento.club, secreto.club),
         posicion: compararTexto(intento.position, secreto.position),
@@ -64,6 +66,9 @@ var validarIntento = function (jugador) {
     if (jugadorSecreto === null) {
         return 'Esperá a que se cargue el jugador secreto.';
     }
+    if (partidaTerminada) {
+        return 'La partida terminó. Apretá Reiniciar para jugar otra vez.';
+    }
     if (intentos.length >= MAXIMO_INTENTOS) {
         return 'Ya usaste los ' + MAXIMO_INTENTOS + ' intentos.';
     }
@@ -75,6 +80,17 @@ var validarIntento = function (jugador) {
 var actualizarIntentosRestantes = function () {
     elementoIntentosRestantes.textContent = MAXIMO_INTENTOS - intentos.length;
 };
+var terminarPartida = function (gano) {
+    var cantidad = intentos.length;
+    var textoIntentos = cantidad === 1 ? ' intento.' : ' intentos.';
+    partidaTerminada = true;
+    campoBusqueda.disabled = true;
+    if (gano) {
+        mostrarModal('¡Ganaste, ' + nombreJugador + '!', 'Adivinaste a ' + jugadorSecreto.name + ' en ' + cantidad + textoIntentos);
+    } else {
+        mostrarModal('Perdiste', 'Se terminaron los ' + MAXIMO_INTENTOS + ' intentos. El jugador secreto era ' + jugadorSecreto.name + ' (' + jugadorSecreto.club + ', ' + jugadorSecreto.nationality + ').');
+    }
+};
 var registrarIntento = function (jugador) {
     var error = validarIntento(jugador);
     if (error !== '') {
@@ -83,6 +99,11 @@ var registrarIntento = function (jugador) {
     intentos.push(jugador);
     agregarFilaIntento(jugador, compararJugadores(jugador, jugadorSecreto));
     actualizarIntentosRestantes();
+    if (jugador.id === jugadorSecreto.id) {
+        terminarPartida(true);
+    } else if (intentos.length === MAXIMO_INTENTOS) {
+        terminarPartida(false);
+    }
     return '';
 };
 var mostrarErrorBusqueda = function (mensaje) {
@@ -114,6 +135,7 @@ var manejarErrorJugadorSecreto = function () {
 iniciarPartida = function () {
     jugadorSecreto = null;
     intentos = [];
+    partidaTerminada = false;
     limpiarTablero();
     actualizarIntentosRestantes();
     ocultarErrorBusqueda();
