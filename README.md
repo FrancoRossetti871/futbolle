@@ -34,6 +34,7 @@ Ganás si adivinás el jugador dentro de los 8 intentos. Si se terminan los inte
 - Página de contacto con validación en JavaScript que abre el programa de correo del sistema (`mailto:`).
 - Diseño responsive con Flexbox.
 - Modo oscuro y claro: se recuerda la elección entre visitas y, la primera vez, se usa la preferencia del sistema.
+- Sonidos generados con la Web Audio API (sin archivos de audio): un tono por cada atributo acertado, una melodía al ganar y otra al perder. Se pueden silenciar y la elección se recuerda.
 
 ## Tecnologías
 
@@ -58,6 +59,7 @@ futbolle/
     ├── autocompletado.js Lista de sugerencias del buscador
     ├── tablero.js        Filas y celdas del tablero de intentos
     ├── temporizador.js   Reloj de la partida
+    ├── sonido.js         Sonidos del juego con Web Audio API
     ├── juego.js          Lógica del juego (comparación, intentos, victoria y derrota)
     ├── eventos.js        Manejadores de eventos e inicio de la aplicación
     └── contacto.js       Validación y envío del formulario de contacto

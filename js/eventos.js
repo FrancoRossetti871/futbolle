@@ -59,6 +59,7 @@ var iniciarAplicacion = function () {
     inicializarAutocompletado(manejarSeleccionJugador, manejarEnvioBusqueda);
     inicializarTablero();
     inicializarTemporizador();
+    inicializarSonido();
     inicializarJuego();
     formularioInicio.addEventListener('submit', manejarEnvioNombre);
     campoBusqueda.addEventListener('input', ocultarErrorBusqueda);

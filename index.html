@@ -22,7 +22,10 @@
                 <p class="dato-estado">Jugador: <span id="nombre-jugador">-</span></p>
                 <p class="dato-estado">Intentos restantes: <span id="intentos-restantes">8</span></p>
                 <p class="dato-estado">Tiempo: <span id="temporizador">00:00</span></p>
-                <button id="boton-reiniciar" class="boton" type="button">Reiniciar</button>
+                <div class="acciones-estado">
+                    <button id="boton-sonido" class="boton boton-sonido" type="button" title="Silenciar sonidos" aria-label="Silenciar sonidos">🔊</button>
+                    <button id="boton-reiniciar" class="boton" type="button">Reiniciar</button>
+                </div>
             </section>
             <section id="zona-busqueda" class="zona-busqueda">
                 <label class="etiqueta" for="campo-busqueda">Adiviná el jugador secreto</label>
@@ -72,6 +75,7 @@
         <script src="js/autocompletado.js"></script>
         <script src="js/tablero.js"></script>
         <script src="js/temporizador.js"></script>
+        <script src="js/sonido.js"></script>
         <script src="js/juego.js"></script>
         <script src="js/eventos.js"></script>
     </body>

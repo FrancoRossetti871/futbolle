@@ -98,6 +98,10 @@ body {
     color: var(--color-texto-suave);
     font-weight: 600;
 }
+.acciones-estado {
+    display: flex;
+    gap: 0.5rem;
+}
 .boton {
     padding: 0.5rem 1.25rem;
     border: none;
@@ -106,6 +110,9 @@ body {
     color: #ffffff;
     font-weight: 600;
     transition: background-color 0.2s;
+}
+.boton-sonido {
+    padding: 0.5rem 0.75rem;
 }
 .zona-busqueda {
     display: flex;
@@ -385,6 +392,9 @@ body {
         gap: 0.5rem;
         padding: 1rem;
     }
+    .acciones-estado {
+        width: 100%;
+    }
     .etiqueta {
         font-size: 1.1rem;
     }
@@ -400,7 +410,7 @@ body {
     .titulo-modal {
         font-size: 1.25rem;
     }
-    .panel-estado .boton {
-        width: 100%;
+    #boton-reiniciar {
+        flex-grow: 1;
     }
 }

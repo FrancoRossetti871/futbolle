@@ -114,13 +114,27 @@ var terminarPartida = function (gano) {
     detenerTemporizador();
     tiempo = formatearTiempo(segundosTranscurridos);
     if (gano) {
+        sonarVictoria();
         mostrarModal('¡Ganaste, ' + nombreJugador + '!', 'Adivinaste a ' + jugadorSecreto.name + ' en ' + cantidad + textoIntentos + ' y ' + tiempo + ' de juego.');
     } else {
+        sonarDerrota();
         mostrarModal('Perdiste', 'Se terminaron los ' + MAXIMO_INTENTOS + ' intentos en ' + tiempo + '. El jugador secreto era ' + jugadorSecreto.name + ' (' + jugadorSecreto.club + ', ' + jugadorSecreto.nationality + ').');
     }
 };
+var contarAciertos = function (comparacion) {
+    var atributos = ['nacionalidad', 'club', 'posicion', 'edad', 'overall', 'altura'];
+    var cantidad = 0;
+    var i;
+    for (i = 0; i < atributos.length; i++) {
+        if (comparacion[atributos[i]] === 'acierto') {
+            cantidad = cantidad + 1;
+        }
+    }
+    return cantidad;
+};
 var registrarIntento = function (jugador) {
     var error = validarIntento(jugador);
+    var comparacion;
     if (error !== '') {
         return error;
     }
@@ -128,12 +142,15 @@ var registrarIntento = function (jugador) {
     if (intentos.length === 1) {
         iniciarTemporizador();
     }
-    agregarFilaIntento(jugador, compararJugadores(jugador, jugadorSecreto));
+    comparacion = compararJugadores(jugador, jugadorSecreto);
+    agregarFilaIntento(jugador, comparacion);
     actualizarIntentosRestantes();
     if (jugador.id === jugadorSecreto.id) {
         terminarPartida(true);
     } else if (intentos.length === MAXIMO_INTENTOS) {
         terminarPartida(false);
+    } else {
+        sonarAciertos(contarAciertos(comparacion));
     }
     return '';
 };
