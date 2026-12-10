@@ -12,8 +12,13 @@ var manejarEnvioNombre = function (evento) {
     ocultarModalInicio();
     iniciarPartida();
 };
+var manejarSeleccionJugador = function (jugador) {
+    campoBusqueda.value = jugador.name;
+    campoBusqueda.focus();
+};
 var iniciarAplicacion = function () {
     inicializarModales();
+    inicializarAutocompletado(manejarSeleccionJugador);
     inicializarJuego();
     formularioInicio.addEventListener('submit', manejarEnvioNombre);
     mostrarModalInicio();
