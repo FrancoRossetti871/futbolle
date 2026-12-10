@@ -52,16 +52,22 @@ var compararJugadores = function (intento, secreto) {
 };
 var buscarJugadorExacto = function (jugadores, texto) {
     var i;
-    var textoBuscado = texto.toLowerCase();
+    var textoBuscado = normalizarTexto(texto);
     for (i = 0; i < jugadores.length; i++) {
-        if (jugadores[i].name.toLowerCase() === textoBuscado) {
+        if (normalizarTexto(jugadores[i].name) === textoBuscado) {
             return jugadores[i];
         }
     }
     return null;
 };
 var estaRepetido = function (jugador) {
-    return buscarJugadorExacto(intentos, jugador.name) !== null;
+    var i;
+    for (i = 0; i < intentos.length; i++) {
+        if (intentos[i].name.toLowerCase() === jugador.name.toLowerCase()) {
+            return true;
+        }
+    }
+    return false;
 };
 var validarIntento = function (jugador) {
     if (jugadorSecreto === null) {
