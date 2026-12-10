@@ -67,7 +67,8 @@ futbolle/
 ├── img/
 │   └── silueta.svg       Imagen inicial de la foto del modo Fácil
 └── js/
-    ├── modales.js        Modales reutilizables (mensajes y nombre inicial)
+    ├── modales.js        Modal de mensajes reutilizable (reemplaza a alert)
+    ├── inicio.js         Modal de inicio que pide el nombre del jugador
     ├── tema.js           Modo oscuro y claro
     ├── api.js            Comunicación con la API
     ├── autocompletado.js Lista de sugerencias del buscador
