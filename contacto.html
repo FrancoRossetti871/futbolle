@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contacto - Futbolle</title>
+        <link rel="stylesheet" href="css/reset.css">
+        <link rel="stylesheet" href="css/estilos.css">
+    </head>
+    <body>
+        <header class="encabezado">
+            <h1 class="logo">Futbolle</h1>
+            <nav class="navegacion">
+                <a class="enlace-nav" href="index.html">Juego</a>
+                <a class="enlace-nav" href="contacto.html">Contacto</a>
+                <a class="enlace-nav" href="https://github.com/FrancoRossetti871/futbolle" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </nav>
+        </header>
+        <main class="contenido">
+            <section class="zona-contacto">
+                <h2 class="titulo-seccion">Contacto</h2>
+                <p class="texto-seccion">¿Tenés una consulta o una sugerencia sobre el juego? Completá el formulario y se va a abrir tu programa de correo con el mensaje listo para enviar.</p>
+                <form id="formulario-contacto" class="formulario-contacto">
+                    <div class="grupo-campo">
+                        <label class="etiqueta-campo" for="campo-nombre-contacto">Nombre</label>
+                        <input id="campo-nombre-contacto" class="campo" type="text" placeholder="Tu nombre" autocomplete="name">
+                        <p id="error-nombre-contacto" class="texto-error oculto">Error</p>
+                    </div>
+                    <div class="grupo-campo">
+                        <label class="etiqueta-campo" for="campo-email-contacto">Mail</label>
+                        <input id="campo-email-contacto" class="campo" type="text" placeholder="nombre@dominio.com" autocomplete="email">
+                        <p id="error-email-contacto" class="texto-error oculto">Error</p>
+                    </div>
+                    <div class="grupo-campo">
+                        <label class="etiqueta-campo" for="campo-mensaje-contacto">Mensaje</label>
+                        <textarea id="campo-mensaje-contacto" class="campo campo-mensaje" placeholder="Escribí tu mensaje"></textarea>
+                        <p id="error-mensaje-contacto" class="texto-error oculto">Error</p>
+                    </div>
+                    <button class="boton" type="submit">Enviar</button>
+                </form>
+            </section>
+        </main>
+        <footer class="pie">
+            <p class="texto-pie">Futbolle - Proyecto Final de Desarrollo y Arquitecturas Web 2026</p>
+        </footer>
+        <div id="modal-mensaje" class="fondo-modal oculto">
+            <div class="ventana-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-mensaje">
+                <h2 id="titulo-modal-mensaje" class="titulo-modal">Título</h2>
+                <p id="texto-modal-mensaje" class="texto-modal">Mensaje</p>
+                <button id="boton-modal-mensaje" class="boton" type="button">Aceptar</button>
+            </div>
+        </div>
+        <script src="js/modales.js"></script>
+        <script src="js/contacto.js"></script>
+    </body>
+</html>

@@ -196,6 +196,41 @@ body {
     font-size: 1.25rem;
     line-height: 1;
 }
+.zona-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 600px;
+    padding: 2rem;
+    border: 1px solid #d5ddd7;
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+}
+.titulo-seccion {
+    color: #1e7a4c;
+    font-size: 1.75rem;
+}
+.texto-seccion {
+    color: #5b6b62;
+}
+.formulario-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.grupo-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+.etiqueta-campo {
+    font-weight: 600;
+}
+.campo-mensaje {
+    min-height: 8rem;
+    resize: vertical;
+}
 .pie {
     display: flex;
     justify-content: center;
@@ -264,4 +299,7 @@ body {
 }
 .item-sugerencia:hover {
     background-color: #eef1ee;
+}
+.grupo-campo .texto-error {
+    text-align: left;
 }
