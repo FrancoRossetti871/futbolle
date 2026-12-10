@@ -30,10 +30,12 @@ var crearCelda = function (texto, resultado) {
 };
 var agregarFilaIntento = function (jugador, comparacion) {
     var fila = document.createElement('div');
+    var celdaClub = crearCelda(jugador.club, comparacion.club);
     fila.className = 'fila-intento';
+    celdaClub.classList.add('columna-club');
     fila.appendChild(crearCelda(jugador.name, comparacion.jugador));
     fila.appendChild(crearCelda(jugador.nationality, comparacion.nacionalidad));
-    fila.appendChild(crearCelda(jugador.club, comparacion.club));
+    fila.appendChild(celdaClub);
     fila.appendChild(crearCelda(jugador.position, comparacion.posicion));
     fila.appendChild(crearCelda(String(jugador.age), comparacion.edad));
     fila.appendChild(crearCelda(String(jugador.overall), comparacion.overall));

@@ -51,6 +51,10 @@ var manejarClickReiniciar = function () {
     cancelarBusqueda();
     iniciarPartida();
 };
+var manejarCambioDificultad = function () {
+    cambiarDificultad(selectorDificultad.value);
+    manejarClickReiniciar();
+};
 var iniciarAplicacion = function () {
     var botonReiniciar = document.getElementById('boton-reiniciar');
     var nombreGuardado;
@@ -60,11 +64,13 @@ var iniciarAplicacion = function () {
     inicializarTablero();
     inicializarTemporizador();
     inicializarSonido();
+    inicializarDificultad();
     inicializarHistorial();
     inicializarJuego();
     formularioInicio.addEventListener('submit', manejarEnvioNombre);
     campoBusqueda.addEventListener('input', ocultarErrorBusqueda);
     botonReiniciar.addEventListener('click', manejarClickReiniciar);
+    selectorDificultad.addEventListener('change', manejarCambioDificultad);
     nombreGuardado = leerNombreGuardado();
     if (nombreGuardado !== '') {
         guardarNombreJugador(nombreGuardado);

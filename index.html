@@ -22,6 +22,14 @@
                 <p class="dato-estado">Jugador: <span id="nombre-jugador">-</span></p>
                 <p class="dato-estado">Intentos restantes: <span id="intentos-restantes">8</span></p>
                 <p class="dato-estado">Tiempo: <span id="temporizador">00:00</span></p>
+                <div class="grupo-dificultad">
+                    <label class="dato-estado" for="selector-dificultad">Dificultad</label>
+                    <select id="selector-dificultad" class="campo selector-orden">
+                        <option value="facil">Fácil</option>
+                        <option value="medio">Medio</option>
+                        <option value="dificil">Difícil</option>
+                    </select>
+                </div>
                 <div class="acciones-estado">
                     <button id="boton-sonido" class="boton boton-sonido" type="button" title="Silenciar sonidos" aria-label="Silenciar sonidos">🔊</button>
                     <button id="boton-historial" class="boton" type="button">Historial</button>
@@ -35,11 +43,15 @@
                 <p id="error-busqueda" class="texto-error oculto">Error</p>
                 <p id="mensaje-carga" class="mensaje-carga oculto">Cargando…</p>
             </section>
-            <section class="zona-tablero">
+            <section id="zona-pista" class="zona-pista oculto">
+                <img id="foto-secreta" class="foto-secreta oculto" src="img/silueta.svg" alt="Foto desenfocada del jugador secreto">
+                <ul id="lista-pistas" class="lista-pistas oculto"></ul>
+            </section>
+            <section id="zona-tablero" class="zona-tablero">
                 <div class="fila-titulos">
                     <p class="titulo-columna">Jugador</p>
                     <p class="titulo-columna">Nacionalidad</p>
-                    <p class="titulo-columna">Club</p>
+                    <p class="titulo-columna columna-club">Club</p>
                     <p class="titulo-columna">Posición</p>
                     <p class="titulo-columna">Edad</p>
                     <p class="titulo-columna">Overall</p>
@@ -80,6 +92,7 @@
                             <tr>
                                 <th class="encabezado-tabla" scope="col">Fecha</th>
                                 <th class="encabezado-tabla" scope="col">Jugador</th>
+                                <th class="encabezado-tabla" scope="col">Dificultad</th>
                                 <th class="encabezado-tabla" scope="col">Resultado</th>
                                 <th class="encabezado-tabla" scope="col">Intentos</th>
                                 <th class="encabezado-tabla" scope="col">Duración</th>
@@ -105,6 +118,7 @@
         <script src="js/tablero.js"></script>
         <script src="js/temporizador.js"></script>
         <script src="js/sonido.js"></script>
+        <script src="js/dificultad.js"></script>
         <script src="js/historial.js"></script>
         <script src="js/juego.js"></script>
         <script src="js/eventos.js"></script>

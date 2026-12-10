@@ -35,7 +35,16 @@ Ganás si adivinás el jugador dentro de los 8 intentos. Si se terminan los inte
 - Diseño responsive con Flexbox.
 - Modo oscuro y claro: se recuerda la elección entre visitas y, la primera vez, se usa la preferencia del sistema.
 - Sonidos generados con la Web Audio API (sin archivos de audio): un tono por cada atributo acertado, una melodía al ganar y otra al perder. Se pueden silenciar y la elección se recuerda.
-- Historial de partidas guardado en `localStorage` (jugador, resultado, intentos, fecha y hora, y duración), en un modal que se puede ordenar por fecha o por cantidad de intentos.
+- Historial de partidas guardado en `localStorage` (jugador, dificultad, resultado, intentos, fecha y hora, y duración), en un modal que se puede ordenar por fecha o por cantidad de intentos.
+- Selector de dificultad (se recuerda la elección; cambiarla empieza una partida nueva):
+
+| Dificultad | Pistas |
+| --- | --- |
+| Fácil | Foto del jugador secreto desenfocada, que se aclara con cada intento fallido |
+| Medio | Cada intento fallido revela una característica del secreto: altura, edad, overall, posición y nacionalidad |
+| Difícil | Sin pistas extra y sin la columna Club en el tablero |
+
+> **Nota sobre las fotos:** las imágenes que devuelve la API están alojadas en `cdn.sofifa.net`, que en algunas redes las bloquea ("Sorry, you have been blocked" de Cloudflare). En ese caso el modo Fácil no muestra la foto y el juego sigue funcionando normalmente.
 
 ## Tecnologías
 
@@ -53,6 +62,8 @@ futbolle/
 ├── css/
 │   ├── reset.css         Normalización de estilos entre navegadores
 │   └── estilos.css       Estilos del sitio
+├── img/
+│   └── silueta.svg       Imagen inicial de la foto del modo Fácil
 └── js/
     ├── modales.js        Modales reutilizables (mensajes y nombre inicial)
     ├── tema.js           Modo oscuro y claro
@@ -61,6 +72,7 @@ futbolle/
     ├── tablero.js        Filas y celdas del tablero de intentos
     ├── temporizador.js   Reloj de la partida
     ├── sonido.js         Sonidos del juego con Web Audio API
+    ├── dificultad.js     Selector de dificultad y pistas de cada modo
     ├── historial.js      Historial de partidas en localStorage
     ├── juego.js          Lógica del juego (comparación, intentos, victoria y derrota)
     ├── eventos.js        Manejadores de eventos e inicio de la aplicación

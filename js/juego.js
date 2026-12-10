@@ -113,8 +113,10 @@ var terminarPartida = function (gano) {
     campoBusqueda.disabled = true;
     detenerTemporizador();
     tiempo = formatearTiempo(segundosTranscurridos);
+    revelarFoto();
     guardarPartida({
         nombre: nombreJugador,
+        dificultad: dificultadActual,
         gano: gano,
         intentos: cantidad,
         fecha: Date.now(),
@@ -158,6 +160,7 @@ var registrarIntento = function (jugador) {
         terminarPartida(false);
     } else {
         sonarAciertos(contarAciertos(comparacion));
+        actualizarPistas(intentos.length);
     }
     return '';
 };
@@ -181,6 +184,7 @@ var ocultarCarga = function () {
 };
 var guardarJugadorSecreto = function (jugador) {
     jugadorSecreto = jugador;
+    mostrarPistasIniciales(jugador);
     ocultarCarga();
 };
 var manejarErrorJugadorSecreto = function () {
@@ -210,6 +214,7 @@ iniciarPartida = function () {
     partidaTerminada = false;
     reiniciarTemporizador();
     limpiarTablero();
+    prepararPistas();
     actualizarIntentosRestantes();
     ocultarErrorBusqueda();
     campoBusqueda.value = '';

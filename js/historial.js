@@ -61,6 +61,7 @@ var crearFilaHistorial = function (partida) {
     var fila = document.createElement('tr');
     fila.appendChild(crearCeldaHistorial(formatearFecha(partida.fecha)));
     fila.appendChild(crearCeldaHistorial(partida.nombre));
+    fila.appendChild(crearCeldaHistorial(NOMBRES_DIFICULTAD[partida.dificultad] || '-'));
     fila.appendChild(crearCeldaHistorial(partida.gano ? 'Ganó' : 'Perdió', partida.gano ? 'resultado-gano' : 'resultado-perdio'));
     fila.appendChild(crearCeldaHistorial(String(partida.intentos)));
     fila.appendChild(crearCeldaHistorial(formatearTiempo(partida.duracion)));

@@ -98,6 +98,11 @@ body {
     color: var(--color-texto-suave);
     font-weight: 600;
 }
+.grupo-dificultad {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
 .acciones-estado {
     display: flex;
     gap: 0.5rem;
@@ -181,6 +186,62 @@ body {
     text-align: center;
     font-size: 0.875rem;
     font-style: italic;
+}
+.zona-pista {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 600px;
+}
+.foto-secreta {
+    width: 120px;
+    height: 120px;
+    border: 3px solid var(--color-acento);
+    border-radius: 50%;
+    background-color: var(--color-superficie);
+    object-fit: cover;
+    transition: filter 0.4s;
+}
+.desenfoque-0 {
+    filter: blur(20px);
+}
+.desenfoque-1 {
+    filter: blur(16px);
+}
+.desenfoque-2 {
+    filter: blur(12px);
+}
+.desenfoque-3 {
+    filter: blur(9px);
+}
+.desenfoque-4 {
+    filter: blur(6px);
+}
+.desenfoque-5 {
+    filter: blur(4px);
+}
+.desenfoque-6 {
+    filter: blur(2px);
+}
+.desenfoque-7 {
+    filter: blur(1px);
+}
+.lista-pistas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+.item-pista {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--color-acento);
+    border-radius: 1rem;
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+    font-size: 0.875rem;
+    font-weight: 600;
 }
 .zona-tablero {
     width: 100%;
@@ -398,6 +459,9 @@ body {
 }
 .grupo-campo .texto-error {
     text-align: left;
+}
+.sin-club .columna-club {
+    display: none;
 }
 @media (max-width: 768px) {
     .encabezado {
