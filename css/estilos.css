@@ -167,6 +167,17 @@ body {
 .texto-modal {
     color: #1b2a22;
 }
+.formulario-inicio {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+}
+.texto-error {
+    color: #c0392b;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
 .enlace-nav:hover {
     background-color: #155c39;
 }

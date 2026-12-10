@@ -44,6 +44,18 @@
         <footer class="pie">
             <p class="texto-pie">Futbolle - Proyecto Final de Desarrollo y Arquitecturas Web 2026</p>
         </footer>
+        <div id="modal-inicio" class="fondo-modal oculto">
+            <div class="ventana-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-inicio">
+                <h2 id="titulo-modal-inicio" class="titulo-modal">¡Bienvenido a Futbolle!</h2>
+                <p class="texto-modal">Adiviná el jugador secreto en 8 intentos usando las pistas de cada intento.</p>
+                <form id="formulario-inicio" class="formulario-inicio">
+                    <label class="etiqueta" for="campo-nombre">¿Cómo te llamás?</label>
+                    <input id="campo-nombre" class="campo" type="text" placeholder="Tu nombre" autocomplete="off">
+                    <p id="error-nombre" class="texto-error oculto">Error</p>
+                    <button class="boton" type="submit">Empezar</button>
+                </form>
+            </div>
+        </div>
         <div id="modal-mensaje" class="fondo-modal oculto">
             <div class="ventana-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-mensaje">
                 <h2 id="titulo-modal-mensaje" class="titulo-modal">Título</h2>
@@ -52,6 +64,7 @@
             </div>
         </div>
         <script src="js/modales.js"></script>
+        <script src="js/juego.js"></script>
         <script src="js/eventos.js"></script>
     </body>
 </html>
