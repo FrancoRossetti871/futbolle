@@ -11,7 +11,7 @@ var LETRAS_CON_TILDE = {
 };
 var normalizarTexto = function (texto) {
     return texto.toLowerCase()
-        .replace(/ /g, ' ')
+        .replace(/\u00a0/g, ' ')
         .replace(/[áàäâã]/g, 'a')
         .replace(/[éèëê]/g, 'e')
         .replace(/[íìïî]/g, 'i')
